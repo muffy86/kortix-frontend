@@ -5,6 +5,10 @@ updates:
     schedule: { interval: "weekly", day: "monday", time: "08:00" }
     open-pull-requests-limit: 8
     groups:
+      # react and react-dom must stay on the same version or the app crashes
+      # on load (React error #527), so always bump them in one PR
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
       minor-and-patch:
         patterns: ["*"]
         update-types: ["minor", "patch"]
